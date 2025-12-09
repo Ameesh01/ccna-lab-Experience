@@ -1,0 +1,80 @@
+Task 1: Analyze default allocation of VLANS:
+
+SW2# show vlan
+
+Task 2: Create VLANS in Global Configuration Mode:
+
+SW2# configure terminal
+SW2(config)# vlan 10
+SW2(config-vlan)# name VLAN10
+SW2(config-vlan)# end
+
+SW2# Show vlan
+
+SW2# configure terminal
+SW2(config)# interface ethernet 0/2
+SW2(config-if)# switchport mode access
+SW2(config-if)# switchport access vlan 10
+SW2(config-if)# exit
+SW2(config)# interface ethernet 0/3
+SW2(config-if)# switchport mode access
+SW2(config-if)# switchport access vlan 10
+SW2(config-if)# end
+
+SW2# show vlan
+
+Task 3: Ping test between PC3 & PC4
+
+3
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.40, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/2 ms
+
+
+Task 4: Creation of VLAN by Port Assignment
+
+SW2# configure terminal
+SW2(config)# interface ethernet 0/3
+SW2(config-if)# switchport mode access
+SW2(config-if)# switchport access vlan 20
+
+% Access VLAN does not exist. Creating vlan 20
+
+Sw1(config-if)#end
+
+SW2# show vlan
+
+
+3
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.40, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+
+
+Task 5: Assign Management IP Address to VLAN10:
+
+
+SW2# configure terminal
+SW2(config)# interface vlan 10
+SW2(config-if)# ip address 10.0.0.200 255.255.255.0
+SW2(config-if)# no shutdown
+SW2(config-if)# end
+
+5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.200, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+
+5
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.200, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)

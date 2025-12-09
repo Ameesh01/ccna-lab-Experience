@@ -1,0 +1,110 @@
+Task 1: Neighbor Discovery using CDP:
+
+SW2> enable
+SW2# config terminal
+SW2(config)# show cdp neighbors
+
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                  D - Remote, C - CVTA, M - Two-port Mac Relay
+
+Device ID        Local Intrfce     Holdtme    Capability     Platform       Port     ID
+SW1              Eth 0/0           167         S             Linux Uni      Eth      0/2
+PC-02            Eth 0/2           167                       Linux Uni      Eth      0/0
+R1               Eth 0/1           132         R             Linux Uni      Eth      0/0
+SW2#
+
+SW2> enable
+SW2# config terminal
+SW2(config)# show cdp neighbors detail
+
+Task 2: Enable/Disable Neighbor Discovery:
+
+SW2> enable
+SW2# show cdp
+Global CDP information:
+        Sending CDP packets every 60 seconds
+        Sending a hold time value of 180 seconds
+        Sending CDPv2 advertisements is enabled
+
+SW2# config t
+SW2(config)#no cdp run
+SW2(config)#exit
+SW2#
+
+SW2# show cdp
+% CDP is not enabled
+
+
+SW2# config t
+SW2(config)#cdp run
+SW2(config)#exit
+SW2#
+
+SW2# show cdp
+Global CDP information:
+        Sending CDP packets every 60 seconds
+        Sending a hold time value of 180 seconds
+        Sending CDPv2 advertisements is enabled
+
+
+SW2(config)# interface ethernet 0/0
+SW2(config-if)# no cdp enable
+SW2(config-if)# end
+
+SW2# show cdp interface eth 0/0
+
+ CDP is not enabled on interface Ethernet0/0
+
+SW2(config)# interface ethernet 0/0
+SW2(config-if)# cdp enable
+SW2(config-if)# end
+
+SW2# show cdp interface eth 0/0
+
+Ethernet0/0 is up, line protocol is up
+  Encapsulation ARPA
+  Sending CDP packets every 60 seconds
+  Holdtime is 180 seconds
+
+
+Task 3: CDP Duplex Mismatch Discovery:
+
+
+SW2> enable
+SW2# config t
+SW2(config)# int ethernet 0/0
+SW2(config-if)#duplex full
+
+*Jan  6 14:51:46.236: %CDP-4-DUPLEX_MISMATCH: duplex mismatch discovered on Ethernet0/0 (not half duplex), with SW1 Ethernet0/2 (half duplex).
+
+SW1> enable
+SW1# show logging
+
+Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+No Inactive Message Discriminator.
+
+    Console logging: level debugging, 42 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 42 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (4096 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+    Trap logging: level informational, 45 message lines logged
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (4096 bytes):
+
+*Jan  6 14:51:46.257: %CDP-4-DUPLEX_MISMATCH: duplex mismatch discovered on Ethernet0/2 (not full duplex), with SW2 Ethernet0/0 (full duplex).
+*Jan  6 14:52:46.257: %CDP-4-DUPLEX_MISMATCH: duplex mismatch discovered on Ethernet0/2 (not full duplex), with SW2 Ethernet0/0 (full duplex).
+
+
+SW2> enable
+SW2# config t
+SW2(config)# int ethernet 0/0
+SW2(config-if)# no duplex full

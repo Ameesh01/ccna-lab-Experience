@@ -1,0 +1,11 @@
+Task 1: Configure Port Security with Static MAC:
+
+SW1# show mac address-table
+SW1# configure terminal
+
+SW1(config)# interface Ethernet 0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport port-security mac-address aabb.cc00.0200
+SW1(config-if)# switchport port-security
+SW1(config-if)# end
+SW1# show port-security

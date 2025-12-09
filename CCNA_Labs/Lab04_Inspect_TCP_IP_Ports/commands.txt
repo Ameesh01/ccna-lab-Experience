@@ -1,0 +1,77 @@
+Task 1: Inspect TCP/IP Applications and ports:
+
+R1> enable
+R1# config terminal
+R1(config)# ntp server 10.0.0.10
+R1(config)# ip http server
+R1(config)# ip http secure-server
+
+% Generating 1024 bit RSA keys, keys will be non-exportable
+[OK] (elapsed time was 1 seconds)
+Failed to generate persistent self-signed certificate.
+    Secure server will use temporary self-signed certificate
+
+
+R1> enable
+R1# show control-plane host open-ports
+Active internet connections (servers and established)
+Prot          Local Address          Foreign Address          Service                State
+tcp           *:22                   *:0                      SSH-Server             LISTEN
+tcp           *:23                   *:0                      Telnet                 LISTEN
+tcp           *:80                   *:0                      HTTP CORE              LISTEN
+tcp           *:80                   *:0                      HTTP CORE              LISTEN
+tcp           *:443                  *:0                      HTTP CORE              LISTEN
+tcp           *:443                  *:0                      HTTP CORE              LISTEN
+udp           *:123                  *:0                      NTP                    LISTEN
+udp           *:5353                 224.0.0.251:0            IOS host service       LISTEN
+
+R1#
+
+
+
+pc 2: telnet 10.0.0.10
+
+Trying 10.0.0.1 ... Open
+
+User Access Verification
+
+Password:
+
+
+R1# show control-plane host open-ports
+
+Active internet connections (servers and established)
+Prot           Local Address         Foreign Address        Service               State
+tcp            *:2                   *:0                    SSH-Server            LISTEN
+tcp            *:23                  *:0                    Telnet                LISTEN
+tcp            *:23                  10.0.0.10:40854        Telnet                ESTABLIS
+tcp            *:80                  *:0                    HTTP CORE             LISTEN
+tcp            *:80                  *:0                    HTTP CORE             LISTEN
+tcp            *:443                 *:0                    HTTP CORE             LISTEN
+tcp            *:443                 *:0                    HTTP CORE             LISTEN
+udp            *:123                 *:0                    NTP                   LISTEN
+udp            *:5353                224.0.0.251:0          IOS host service      LISTEN
+
+R1#
+
+
+
+R1# config terminal
+R1(config)# no ntp
+R1(config)# exit
+
+
+
+R1# show control-plane host open-ports
+Active internet connections (servers and established)
+Prot           Local Address        Foreign Address           Service            State
+tcp            *:22                 *:0                       SSH-Server         LISTEN
+tcp            *:23                 *:0                       Telnet             LISTEN
+tcp            *:80                 *:0                       HTTP CORE          LISTEN
+tcp            *:80                 *:0                       HTTP CORE          LISTEN
+tcp            *:443                *:0                       HTTP CORE          LISTEN
+tcp            *:443                *:0                       HTTP CORE          LISTEN
+udp            *:5353               224.0.0.251:0             IOS host service   LISTEN
+
+R1#
+

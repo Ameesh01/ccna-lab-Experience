@@ -1,0 +1,42 @@
+SWITCH# config terminal
+SWITCH# (config)# vlan 10
+SWITCH# (config-vlan)# name WIRELESS
+SWITCH# (config-vlan)# exit
+SWITCH# (Config)# interface range fa0/1, fa0/2, fa0/10, fa0/20, gi0/1
+SWITCH# (Config-if-range)# switchport mode access
+SWITCH# (Config-if-range)# switchport access vlan 10
+SWITCH# (Config-if-range)# end
+SWITCH# show vlan
+
+SWITCH# show power inline
+
+Task 2: Configure DHCP Server on L3 Switch:
+
+SWITCH# config terminal
+SWITCH# (config)# ip dhcp pool wireless
+SWITCH# (dhcp-config)# network 10.10.10.0 255.255.255.0
+SWITCH# (dhcp-config)# default-router 10.10.10.254
+SWITCH# (dhcp-config)# option 43 ip 10.10.10.100
+SWITCH# (dhcp-config)# exit
+SWITCH# (config)# ip dhcp excluded-address 10.10.10.100
+SWITCH# (config)# ip dhcp excluded-address 10.10.10.254
+
+SWITCH# config terminal
+SWITCH# (config)# interface vlan 10
+SWITCH# (config-if)# no shutdown
+SWITCH# (config-if)# ip address 10.10.10.254 255.255.255.0
+SWITCH# (config-if)# end
+
+SWITCH# show ip interface brief
+
+Task 3: Verify DHCP Server:
+
+Task 4: Configure WLC and register LWAP:
+
+Task 5: Creating SSID with Local Authentication:
+
+Task 6: Join SSID using Local Authentication:
+
+Task 7: Register a AAA server to WLC:
+
+Task 8: Join SSID using AAA Authentication:

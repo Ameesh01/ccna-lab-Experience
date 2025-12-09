@@ -1,0 +1,57 @@
+Task 1: Configure EtherChannel using PAgP Protocol:
+
+SW1# configure terminal
+SW1(config)# interface range E0/2, E1/0
+SW1(config-if-range)# switchport trunk encapsulation dot1q
+SW1(config-if-range)# switchport mode trunk
+SW1(config-if-range) # channel-group 1 mode auto
+
+SW2# configure terminal
+SW2(config)# interface range E0/0, E1/0
+SW2(config-if-range)# switchport trunk encapsulation dot1q
+SW2(config-if-range)# switchport mode trunk
+SW2(config-if-range) # channel-group 1 mode desirable
+
+SW1# show EtherChannel summary
+SW2# show EtherChannel summary
+
+Task 2: Configure EtherChannel using LACP Protocol:
+
+SW1# configure terminal
+SW1(config)# interface range E0/2, E1/0
+SW1(config-if-range)# no channel-group 1
+SW1(config-if-range)# switchport trunk encapsulation dot1q
+SW1(config-if-range)# switchport mode trunk
+SW1(config-if-range)# channel-group 1 mode passive
+
+SW2# configure terminal
+SW2(config)# interface range E0/0, E1/0
+SW2(config-if-range)# no channel-group 1
+SW2(config-if-range)# switchport trunk encapsulation dot1q
+SW2(config-if-range)# switchport mode trunk
+SW2(config-if-range) # channel-group 1 mode Active
+
+SW1# show EtherChannel summary
+SW2# show EtherChannel summary
+
+Task 3: Configure Protocol-Less EtherChannel:
+
+SW1# configure terminal
+SW1(config)# interface range E0/2, E1/0
+SW1(config-if-range)# no channel-group 1
+SW1(config-if-range)# switchport trunk encapsulation dot1q
+SW1(config-if-range)# switchport mode trunk
+SW1(config-if-range)# channel-group 1 mode on
+
+
+SW2# configure terminal
+SW2(config)# interface range E0/0, E1/0
+SW2(config-if-range)# no channel-group 1
+SW2(config-if-range)# switchport trunk encapsulation dot1q
+SW2(config-if-range)# switchport mode trunk
+SW2(config-if-range) # channel-group 1 mode on
+
+SW1# show EtherChannel summary
+
+SW2# show EtherChannel summary
+

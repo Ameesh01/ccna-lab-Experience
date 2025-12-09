@@ -1,0 +1,43 @@
+Task 1: Configure Static NAT on R1 Router:
+
+R1# config terminal
+R1(config)# interface Ethernet0/0
+R1(config-if)# ip nat inside
+R1(config-if)# exit
+R1(config)# interface Ethernet0/1
+R1(config-if)# ip nat outside
+R1(config-if)# exit
+R1(config)# ip nat inside source static 10.0.0.10 100.0.0.1
+R1(config)# ip nat inside source static 10.0.0.20 100.0.0.2
+R1(config)# end
+
+R1# show ip nat translations
+
+R1# show ip nat translations
+
+
+Task 2: Configure Dynamic Overload NAT (PAT):
+
+R1# config terminal
+R1(config)# interface Ethernet0/0
+R1(config-if)# ip nat inside
+R1(config-if)# exit
+R1(config)# interface Ethernet0/1
+R1(config-if)# ip nat outside
+R1(config-if)# exit
+R1(config)# ip nat inside source list 1 pool RST overload
+R1(config)# ip nat pool RST 100.0.0.100 100.0.0.100 netmask 255.255.255.0
+R1(config)# access-list 1 permit 10.0.0.0 0.0.0.255
+R1(config)# end
+
+R1# show ip nat translations
+
+R1# show ip nat statistics
+
+R1# show ip nat translations
+R1#sho ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 100.0.0.100:2     10.0.0.10:2        200.0.0.1:2        200.0.0.1:2
+icmp 100.0.0.100:1     10.0.0.20:1        200.0.0.1:1        200.0.0.1:1
+
+R1# show ip nat translations

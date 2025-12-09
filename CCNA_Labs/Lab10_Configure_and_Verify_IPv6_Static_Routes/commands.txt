@@ -1,0 +1,66 @@
+Task 1: Configure Default routes on Branch Routers:
+
+R2> enable
+R2# config terminal
+R2(config)# ipv6 route ::/0 2001:0:0:12::1
+R2(config)# end
+
+R3> enable
+R3# config terminal
+R3(config)# ipv6 route ::/0 2001:0:0:13::1
+R3(config)# end
+R3#
+
+Task 2: Configure Static Routes on Head-Office Routers:
+
+R1> enable
+R1# config terminal
+R1(config)# ipv6 route 2001:0:0:20::/64 2001:0:0:12::2
+R1(config)# ipv6 route 2001:0:0:30::/64 2001:0:0:13::3
+R1(config)# end
+R1#
+
+Task 3: Verify Configuration:
+
+R1#show ipv6 route
+
+R2#show ipv6 route
+
+R3# show ipv6 route
+
+R2# ping 2001:0:0:10::10
+R2# ping 2001:0:0:30::10
+R2# trace ipv6 2001:0:0:30::10
+
+
+R3# ping 2001:0:0:10::10
+R3# ping 2001:0:0:20::10
+R3#trace ipv6 2001:0:0:20::10
+
+
+Task 4: Configure Static Route between R2 and R3:
+
+R2# configure terminal
+R2(config)# ipv6 route 2001:0:0:30::/64 2001:0:0:23::3
+R2(config)#
+
+R3# configure terminal
+R3(config)# ipv6 route 2001:0:0:20::/64 2001:0:0:23::2
+R3(config)#
+
+R2# show ipv6 route
+R3# show ipv6 route
+
+
+Task 5: Verify and Analyze the traffic path:
+
+R2# trace ipv6 2001:0:0:30::10
+
+R2# configure terminal
+R2(config)# interface serial1/0
+R2(config-if)# shutdown
+R2(config-if)#
+*Feb 11 15:19:15.959: %LINK-5-CHANGED: Interface Serial1/0, changed state to administratively down
+*Feb 11 15:19:16.970: %LINEPROTO-5-UPDOWN: Line protocol on Interface Serial1/0, changed state to down
+
+R2# trace ipv6 2001:0:0:30::10

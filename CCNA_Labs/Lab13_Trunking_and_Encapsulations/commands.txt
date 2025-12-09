@@ -1,0 +1,81 @@
+Task 1: Verify Auto Trunk Negotiation with DTP:
+
+SW1(config)# interface Ethernet0/2
+SW1(config-if)# no shutdown
+SW1(config-if)# end
+
+SW2(config)# interface Ethernet0/0
+SW2(config-if)# no shutdown
+SW2(config-if)# end
+
+SW1# show int trunk
+SW2# show int trunk
+
+Task 2: Create Trunk Port between SW1 and SW2:
+
+SW2(config)# interface Ethernet0/0
+SW2(config-if)# switchport trunk encapsulation ISL
+SW2(config-if)# switchport mode trunk
+SW2(config-if)# no shutdown
+SW2(config-if)# end
+
+SW1(config)# interface Ethernet0/2
+SW1(config-if)# switchport trunk encapsulation ISL
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# no shutdown
+SW1(config-if)# end
+
+SW1# show interface trunk
+SW2# show interface trunk
+
+SW2# show interfaces ethernet 0/0 switchport
+
+
+Task 3: Change Trunk Encapsulation to IEEE 802.1Q:
+
+SW2(config)# interface Ethernet0/0
+SW2(config-if)# switchport trunk encapsulation dot1q
+SW2(config-if)# switchport mode trunk
+SW2(config-if)# no shutdown
+SW2(config-if)# end
+
+SW1(config)# interface Ethernet0/2
+SW1(config-if)# switchport trunk encapsulation dot1q
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# no shutdown
+SW1(config-if)# end
+
+SW1# show interface trunk
+
+SW2# show interface trunk
+
+Task 4: VLAN Communication over Trunk:
+
+3
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.0.0.40, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/3 ms
+
+2
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.30, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+
+
+2
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.30, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/2/2 ms
+
+3
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 20.0.0.40, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)

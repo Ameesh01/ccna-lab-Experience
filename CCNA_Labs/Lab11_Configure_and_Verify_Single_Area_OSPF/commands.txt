@@ -1,0 +1,153 @@
+Task 1: Configure and Verify Single Area OSPF:
+
+R1> enable
+R1# config terminal
+R1(config)# router ospf 1
+R1(config-router)# network 12.0.0.0 0.0.0.255 area 0
+R1(config-router)# network 13.0.0.0 0.0.0.255 area 0
+R1(config-router)# network 10.0.0.0 0.0.0.255 area 0
+R1(config)# end
+
+
+R2> enable
+R2# config terminal
+R2(config)# router ospf 1
+R2(config-router)# network 12.0.0.0 0.0.0.255 area 0
+R2(config-router)# network 23.0.0.0 0.0.0.255 area 0
+R2(config-router)# network 20.0.0.0 0.0.0.255 area 0
+R2(config)# end
+
+
+R3> enable
+R3# config terminal
+R3(config)# router ospf 1
+R3(config-router)# network 13.0.0.0 0.0.0.255 area 0
+R3(config-router)# network 23.0.0.0 0.0.0.255 area 0
+R3(config-router)# network 30.0.0.0 0.0.0.255 area 0
+R3(config)# end
+
+
+Task 2: Configure Simple Router-ID for OSPF Routers:
+
+
+R1> enable
+R1# config terminal
+R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# end
+
+R1# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+
+
+R2> enable
+R2# config terminal
+R2(config)# router ospf 1
+R2(config-router)# router-id 2.2.2.2
+R2(config-router)# end
+
+R2# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+
+
+R3> enable
+R3# config terminal
+R3(config)# router ospf 1
+R3(config-router)# router-id 3.3.3.3
+R3(config-router)# end
+
+R3# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+
+
+Task 3: Verification:
+
+
+R1> enable
+R1# show ip ospf interface brief
+
+Interface    PID   Area      IP Address/Mask      Cost     State    Nbrs F/C
+Et0/0        1     0         10.0.0.1/24          10       DR       0/0
+Se1/3        1     0         13.0.0.1/24          64       P2P      1/1
+Se1/2        1     0         12.0.0.1/24          64       P2P      1/1
+
+
+
+R2> enable
+R2# show ip ospf neighbor
+
+Neighbor ID      Pri    State           Dead Time     Address         Interface
+3.3.3.3          1      FULL/DR         00:00:33      23.0.0.3        Ethernet0/1
+1.1.1.1          0      FULL/  -        00:00:30      12.0.0.1        Serial1/2
+
+R1# show ip route
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.0.0.0/24 is directly connected, Ethernet0/0
+L        10.0.0.1/32 is directly connected, Ethernet0/0
+      12.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        12.0.0.0/24 is directly connected, Serial1/2
+L        12.0.0.1/32 is directly connected, Serial1/2
+      13.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        13.0.0.0/24 is directly connected, Serial1/3
+L        13.0.0.1/32 is directly connected, Serial1/3
+      20.0.0.0/24 is subnetted, 1 subnets
+O        20.0.0.0 [110/74] via 12.0.0.2, 01:04:50, Serial1/2
+      23.0.0.0/24 is subnetted, 1 subnets
+O        23.0.0.0 [110/74] via 13.0.0.3, 01:04:40, Serial1/3
+                  [110/74] via 12.0.0.2, 01:04:00, Serial1/2
+      30.0.0.0/24 is subnetted, 1 subnets
+O        30.0.0.0 [110/74] via 13.0.0.3, 01:04:40, Serial1/3
+
+
+R1# configure terminal
+
+R1(config)# interface serial1/2
+R1(config-if)# ip ospf cost 100
+R1(config-if)# end
+
+R1# show ip route
+
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.0.0.0/24 is directly connected, Ethernet0/0
+L        10.0.0.1/32 is directly connected, Ethernet0/0
+      12.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        12.0.0.0/24 is directly connected, Serial1/2
+L        12.0.0.1/32 is directly connected, Serial1/2
+      13.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        13.0.0.0/24 is directly connected, Serial1/3
+L        13.0.0.1/32 is directly connected, Serial1/3
+      20.0.0.0/24 is subnetted, 1 subnets
+O        20.0.0.0 [110/84] via 13.0.0.3, 00:00:02, Serial1/3
+      23.0.0.0/24 is subnetted, 1 subnets
+O        23.0.0.0 [110/74] via 13.0.0.3, 01:34:18, Serial1/3
+      30.0.0.0/24 is subnetted, 1 subnets
+O        30.0.0.0 [110/74] via 13.0.0.3, 01:34:18, Serial1/3
+
+
+
+Task 4: Configure Passive Interface in OSPF Process:
+
+
+R2# show ip ospf neighbor
+
+Neighbor ID      Pri    State        Dead Time     Address       Interface
+3.3.3.3          1      FULL/DR      00:00:38      23.0.0.3      Ethernet0/1
+1.1.1.1          0      FULL/  -     00:00:37      12.0.0.1      Serial1/2
+
+
+R2# configure terminal
+R2(config)# router ospf 1
+R2(config-router)#passive-interface ethernet 0/1
+R2(config-router)#end
+
+
+R2# show ip ospf neighbor
+
+Neighbor ID     Pri   State         Dead Time      Address       Interface
+1.1.1.1         0     FULL/  -      00:00:37       12.0.0.1      Serial1/2

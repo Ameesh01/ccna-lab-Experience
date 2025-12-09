@@ -1,0 +1,64 @@
+Task 1: Analyze MAC address learning:
+
+SW2> enable
+SW2# show mac address-table
+            Mac Address Table
+---
+
+Vlan    Mac Address       Type        Ports
+---
+1       aabb.cc00.0100    DYNAMIC     Et0/1
+1       aabb.cc00.0200    DYNAMIC     Et0/0
+1       aabb.cc00.0500    DYNAMIC     Et0/2
+Total Mac Addresses for this criterion: 3
+
+R1> enable
+R1# show arp
+
+Protocol     Address       Age (min)      Hardware Addr      Type      Interface
+Internet     10.0.0.1          -          aabb.cc00.0100     ARPA      Ethernet0/0
+
+SW2# show mac address-table
+            Mac Address Table
+---
+
+Vlan    Mac Address       Type        Ports
+---
+1       aabb.cc00.0100    DYNAMIC     Et0/1
+1       aabb.cc00.0500    DYNAMIC     Et0/2
+Total Mac Addresses for this criterion: 2
+
+
+Task 2: Remote access on a Cisco Switch2 from r1 router:
+
+SW2# config terminal
+SW2(config)# interface vlan 1
+SW2(config-if)# ip address 10.0.0.200 255.0.0.0
+SW2(config-if)# no shutdown
+SW2(config-if)# exit
+SW2(config)# line vty 0 4
+SW2(config-line)# password cisco
+SW2(config-line)# end
+
+
+R1#telnet 10.0.0.100
+Trying 10.0.0.100 ... Open
+
+User Access Verification
+
+Password:
+SW2>
+SW2>exit
+
+[Connection to 10.0.0.100 closed by foreign host]
+R1#
+
+
+Task 3 Telnet sw2 from pc3
+
+
+SW2# config terminal
+SW2(config)# ip default-gateway 10.0.0.1
+SW2(config)# end
+
+r1 e0/1 ip add 20.0.0.1 255.255.255.0

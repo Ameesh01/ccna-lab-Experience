@@ -1,0 +1,62 @@
+Task 1: Analyze Spanning Tree Behavior:
+
+SW1# show spanning-tree
+
+SW2# show spanning-tree
+
+
+Task 2: Create More VLAN to Analyze STP Behavior:
+
+SW1# configure terminal
+SW1(config)# vlan 10
+SW1(config-vlan)# exit
+SW1(config)#end
+
+SW2# configure terminal
+SW2(config)# vlan 10
+SW2(config-vlan)# exit
+SW2(config)#end
+
+SW1# show spanning-tree
+SW2# show spanning-tree
+
+Task 3: Make SW2 Switch as a root Bridge for VLAN 10:
+
+SW2# configure terminal
+SW2(config)# spanning-tree vlan 10 priority 4096
+SW2(config)# end
+
+SW2# show spanning-tree
+SW1# show spanning-tree
+
+
+Task 4: Configure PortFast Feature for Access ports:
+
+
+SW1# configure terminal
+SW1(config)# interface ethernet 0/0
+SW1(config-if)# shutdown
+SW1(config-if)# end
+
+SW1# debug spanning-tree events
+Spanning Tree event debugging is on
+
+SW1# configure terminal
+SW1(config)# interface ethernet 0/0
+SW1(config-if)# no shutdown
+
+*Feb 14 21:41:58.981: STP: VLAN0001 Et0/0 -> listening
+*Feb 14 21:42:13.988: STP: VLAN0001 Et0/0 -> learning
+*Feb 14 21:42:28.995: STP: VLAN0001 Et0/0 -> forwarding
+
+
+SW1# configure terminal
+SW1(config)# interface ethernet 0/0
+SW1(config-if)# spanning-tree portfast
+SW1(config-if)# shutdown
+SW1(config-if)# no shutdown
+*Feb 14 21:51:10.097: %LINK-3-UPDOWN: Interface Ethernet0/0, changed state to up.
+
+*Feb 14 21:51:11.106: STP: VLAN0001 Et0/0 ->jump to forwarding from blocking.
+
+

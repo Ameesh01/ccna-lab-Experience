@@ -1,0 +1,127 @@
+CCNA Basic Router Commands - Description
+
+1. show interfaces
+   - Displays detailed information about all router interfaces, including status, IP address, and errors.
+
+2. show ip interface brief
+   - Shows a quick summary of all interfaces, their IP addresses, and their up/down status.
+
+3. show version
+   - Displays information about the router’s IOS version, uptime, model, and memory details.
+
+4. show clock
+   - Displays the current date and time on the router.
+
+5. clock set 05:00:25 19 Sep 2024
+   - Manually sets the router’s system clock to a specific time and date.
+
+6. show running-config
+   - Displays the active configuration currently running on the router (RAM configuration).
+
+7.  hostname R1                 - Sets the router name to R1.
+  
+8.  do sh ip int bri            - Displays brief status of all interfaces. 
+ 
+9.  interface ethernet 0/0      - Enters interface configuration mode for Ethernet 0/0. 
+ 
+10. ip address ...              - Assigns IP address and subnet mask to the interface.  
+
+11. no shutdown                 - Enables the interface. 
+
+12. description ...             - Adds a label/description to the interface.  
+13. exit                        - Exits configuration mode.  
+
+14. do sh running-config        - Displays current running configuration.  
+
+15. int e0/1                    - Enters configuration for interface Ethernet 0/1.  
+
+16. no ip add                   - Removes current IP address from the interface.  
+17. do ping ...                 - Tests connectivity to another IP address.  
+
+18. do sh arp                   - Displays the ARP table (IP-to-MAC mapping).  
+
+19. do sh ip route              - Displays routing table entries. 
+ 
+20. do copy running-config startup-config - Saves the configuration permanently.  
+
+21. line con 0                     - Enters console line configuration mode.  
+
+22. password cisco                 - Sets the console password to "cisco".  
+
+23. exec-timeout 1 0               - Sets the console session timeout to 1 minute 0 seconds. 
+ 
+24. login                          - Enables password checking at console login.  
+
+25. exit                           - Exits from the line configuration mode.  
+
+26. line aux 0                     - Enters auxiliary line configuration mode.
+  
+27. password disco                 - Sets the auxiliary line password to "disco".  
+
+28. login                          - Enables password checking for auxiliary access.  
+
+29. exit                           - Exits from auxiliary configuration mode.  
+
+30. line vty 0 4                   - Enters configuration mode for virtual terminal lines (Telnet/SSH).  
+
+31. password kisko                 - Sets the VTY password to "kisko". 
+ 
+32. login                          - Enables password checking on VTY lines. 
+ 
+33. transport input all            - Allows all remote access protocols (Telnet, SSH).  
+
+34. exit                           - Exits VTY configuration mode.
+  
+35. do show running-config         - Displays the current running configuration.  
+
+36. service password-encryption    - Encrypts all passwords in the configuration.  
+
+37. do show running-config         - Shows the running configuration again (now encrypted). 
+ 
+38. enable secret sunny            - Sets an encrypted enable (privileged EXEC) password to "sunny".  
+
+39. do show running-config         - Displays the configuration again to verify the secret password.  
+
+40. do telnet 10.0.0.1             - Initiates a Telnet connection to the device with IP address 10.0.0.1.  
+
+40.	do telnet 10.0.0.1	Initiates a remote connection using the Telnet protocol to the device at IP address 10.0.0.1.
+
+41.	do show running-config	Displays the active configuration currently loaded in the router's RAM.
+
+42.	do telnet 10.0.0.1	(Same as 40) Another Telnet attempt to the IP 10.0.0.1.
+
+43.	do telnet R1	Initiates a Telnet connection using the hostname R1. Requires DNS or a static host entry (see 45).
+
+44.	ip name-server 8.8.8.8	Configures the router to use 8.8.8.8 (Google Public DNS) to resolve hostnames.
+
+45.	ip host R1 10.0.0.1	Creates a static local hostname-to-IP mapping, allowing the router to resolve "R1" to "10.0.0.1" without DNS.
+
+46.	no ip domain-lookup	Disables the DNS lookup feature. Used to prevent the router from delaying the console when a mistyped command is interpreted as a hostname.
+
+47.	banner motd "HAATH MAAT LAAGANA"	Sets a Message of the Day (MOTD) banner. This is displayed before the login prompt.
+
+48.	banner login #HAATH KAAT DUNGA#	Sets a login banner. This is displayed before the authentication process.
+
+49.	do copy running-config startup-config	Saves the current configuration from RAM (running-config) to NVRAM (startup-config) so it persists after a reload.
+
+50.	do copy startup-config running-config	Restores a saved configuration from NVRAM (startup-config) into RAM (running-config), overwriting the current active config.
+
+51.	no hostname	Removes the configured device name, reverting it to the default (e.g., Router).
+
+52.	do show running-config | include interface	Filters the running configuration output to only show lines containing the text "interface".
+
+53.	do show running-config | begin interface	Filters the output to start displaying from the first line that contains the text "interface" and show everything that follows.
+
+54.	do show running-config | section interface	Shows all configuration blocks related to interfaces (e.g., interface GigabitEthernet0/1).
+
+55.	do show running-config | exclude !	Filters the output to remove all lines starting with an exclamation mark (!), which are typically comment lines showing default settings.
+
+56.	do ping 10.0.0.150	Sends ICMP echo requests to 10.0.0.150 to test basic IP connectivity.
+
+57.	do copy startup-config tftp:	Initiates a backup of the saved configuration to a TFTP server.
+
+58.	10.0.0.150	This IP address is entered when prompted for the TFTP server's address during a copy operation.
+
+59.	do copy tftp: running-config	Initiates a restore/download of a configuration file from a TFTP server into the active running configuration.
+
+60.	r1-confg	This is likely the filename used for the configuration file on the TFTP server during a copy/restore operation.

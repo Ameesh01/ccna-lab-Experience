@@ -1,0 +1,199 @@
+Task 1: Configure IPv6 Addresses on Branch Routers:
+
+R1> enable
+R1# config terminal
+R1(config)# ipv6 unicast-routing
+R1(config)# interface ethernet0/0
+R1(config-if)# ipv6 address 2001:0:0:10::1/64
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface serial1/2
+R1(config-if)# ipv6 address 2001:0:0:12::1/64
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface serial1/3
+R1(config-if)# ipv6 address 2001:0:0:13::1/64
+R1(config-if)# no shutdown
+R1(config-if)# end
+R1#
+
+R2> enable
+R2# config terminal
+R2(config)# ipv6 unicast-routing
+R2(config)# interface ethernet0/0
+R2(config-if)# ipv6 address 2001:0:0:20::1/64
+R2(config-if)# no shutdown
+R2(config-if)# exit
+R2(config)# interface serial1/2
+R2(config-if)# ipv6 address 2001:0:0:12::2/64
+R2(config-if)# no shutdown
+R2(config-if)# exit
+R2(config)# interface serial1/0
+R2(config-if)# ipv6 address 2001:0:0:23::2/64
+R2(config-if)# no shutdown
+R2(config-if)# end
+R2#
+
+R3> enable
+R3# config terminal
+R3(config)# ipv6 unicast-routing
+R3(config)# interface ethernet0/0
+R3(config-if)# ipv6 address 2001:0:0:30::1/64
+R3(config-if)# no shutdown
+R3(config-if)# exit
+R3(config)# interface serial1/3
+R3(config-if)# ipv6 address 2001:0:0:13::3/64
+R3(config-if)# no shutdown
+R3(config-if)# exit
+R3(config)# interface serial1/0
+R3(config-if)# ipv6 address 2001:0:0:23::3/64
+R3(config-if)# no shutdown
+R3(config-if)# end
+R3#
+
+
+Task 2: Verify Configuration:
+
+R1# show ipv6 interface brief
+
+Ethernet0/0            [up/up]
+    FE80::A8BB:CCFF:FE00:100
+    2001:0:0:10::1
+Serial1/2              [up/up]
+    FE80::A8BB:CCFF:FE00:100
+    2001:0:0:12::1
+Serial1/3              [up/up]
+    FE80::A8BB:CCFF:FE00:100
+    2001:0:0:13::1
+
+R1# ping 2001:0:0:12::2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:12::2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 8/8/9 ms
+
+R1# ping 2001:0:0:13::3
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:13::3, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 8/8/9 ms
+
+R2# show ipv6 interface brief
+
+Ethernet0/0            [up/up]
+    FE80::A8BB:CCFF:FE00:200
+    2001:0:0:20::1
+Serial1/0              [up/up]
+    FE80::A8BB:CCFF:FE00:200
+    2001:0:0:23::2
+Serial1/2              [up/up]
+    FE80::A8BB:CCFF:FE00:200
+    2001:0:0:12::2
+
+R2# ping 2001:0:0:12::1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:12::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 8/8/9 ms
+
+R2# ping 2001:0:0:23::3
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:23::2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/5 ms
+
+R2# ping 2001:0:0:20::10
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:20::10, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+R3# show ipv6 interface brief
+
+Ethernet0/0            [up/up]
+    FE80::A8BB:CCFF:FE00:300
+    2001:0:0:30::1
+Serial1/0              [up/up]
+    FE80::A8BB:CCFF:FE00:300
+    2001:0:0:23::3
+Serial1/3              [up/up]
+    FE80::A8BB:CCFF:FE00:300
+    2001:0:0:13::3
+
+R3# ping 2001:0:0:13::1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:13::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 8/8/9 ms
+
+R3# ping 2001:0:0:23::2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:23::2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 8/8/9 ms
+
+R3# ping 2001:0:0:30::10
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:30::10, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/7/21 ms
+
+
+Task 3: Configure IPv6 Stateless Autoconfiguration:
+
+
+SRV# configure terminal
+SRV(config)# interface Ethernet0/0
+SRV(config-if)# ipv6 address autoconfig default
+SRV(config-if)# end
+
+SRV# show ipv6 int brief
+
+Ethernet0/0            [up/up]
+    FE80::A8BB:CCFF:FE00:400
+    2001::10:A8BB:CCFF:FE00:400
+
+SRV# show ipv6 route
+IPv6 Routing Table - default - 4 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea
+       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1, OE2 - OSPF ext 2
+       ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2, l - LISP
+ND  ::/0 [2/0]
+     via FE80::A8BB:CCFF:FE00:100, Ethernet0/0
+NDp 2001:0:0:10::/64 [2/0]
+     via Ethernet0/0, directly connected
+L   2001::10:A8BB:CCFF:FE00:400/128 [0/0]
+     via Ethernet0/0, receive
+L   FF00::/8 [0/0]
+     via Null0, receive
+SRV#
+
+SRV# ping 2001:0:0:10::1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:10::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/7/22 ms
+
+SRV# ping 2001:0:0:12::1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:12::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+
+SRV# ping 2001:0:0:13::1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:0:0:13::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms    
+
+
+
+SRV(config)# interface ethernet0/0
+SRV(config-if)# ipv6 address 2001:0:0:10::10/64
+SRV(config-if)# no shutdown
+SRV(config-if)# exit
+SRV(config)# ipv6 route ::/0 ethernet 0/0   

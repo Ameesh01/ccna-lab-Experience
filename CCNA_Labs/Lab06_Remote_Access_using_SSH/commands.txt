@@ -1,0 +1,68 @@
+Task 1: Secure Console and Remote Access:
+
+R1> enable
+R1# config terminal
+R1(config)# username cisco secret ?
+  0     Specifies an UNENCRYPTED secret will follow
+  4     Specifies a SHA256 ENCRYPTED secret will follow
+  5     Specifies a MD5 ENCRYPTED secret will follow
+  LINE  The UNENCRYPTED (cleartext) user secret
+
+R1(config)# username cisco secret cisco
+R1(config)#
+*Jan  9 05:22:21.550: End->Password:tnhtc92DXBhelxjYk8LWJrPV36S2i4ntXrpb4RFmfqY
+R1(config)#
+
+
+
+R1(config)# do show running-config | include username
+
+username cisco secret 4 tnhtc92DXBhelxjYk8LWJrPV36S2i4ntXrpb4RFmfqY
+
+
+R1# config t
+R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# no password
+R1(config-line)# transport input all
+R1(config-line)# end
+R1#
+
+
+Task 2: Enable SSH:
+
+R1> enable
+R1# config terminal
+R1(config)# ip ssh version 2
+R1(config)#ip domain-name rst.net
+R1(config)#crypto key generate rsa
+
+The name for the keys will be: R1.rst.net
+Choose the size of the key modulus in the range of 360 to 4096 for your
+  General Purpose Keys. Choosing a key modulus greater than 512 may take
+  a few minutes.
+
+How many bits in the modulus [512]: 2048
+% Generating 2048-bit RSA keys, keys will be non-exportable...
+[OK] (elapsed time was 1 seconds)
+
+R1(config)#
+
+*Jan 10 03:02:36.641: %SSH-5-ENABLED: SSH 1.99 has been enabled
+
+
+Task 3 Take access
+
+
+SW2> enable
+SW2# ssh -l cisco 10.0.0.1
+Password: cisco
+
+R1>
+R1>exit
+
+[Connection to 10.0.0.1 closed by foreign host]
+SW2#
+
+
+
